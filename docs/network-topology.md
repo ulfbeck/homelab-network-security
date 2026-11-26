@@ -27,7 +27,7 @@ Two zones are separated using VLANs:
                      |
               [ Managed Switch ]
                  |           |
-        Port 3 (VLAN 1)   Port 4 (VLAN 10)
+              VLAN 1      VLAN 10
                  |           |
             eth0 (WAN)   eth1 (LAN)
                [ rtr-pi ]
@@ -68,10 +68,12 @@ Two zones are separated using VLANs:
 
 ---
 
-## Switch Port Plan (Current)
-- **Port 3:** rtr-pi `eth0` (Home / VLAN 1)
-- **Port 4:** rtr-pi `eth1` (Lab / VLAN 10)
-- **Port 5:** dns-pi (Lab / VLAN 10)
-- **Port 6:** Lab Client (Lab / VLAN 10)
+## Switch VLAN Assignment
+- rtr-pi `eth0` (WAN) → VLAN 1 (Home), untagged
+- rtr-pi `eth1` (LAN) → VLAN 10 (Lab), untagged
+- dns-pi → VLAN 10 (Lab), untagged
+- Dedicated lab client port → VLAN 10 (Lab), untagged
 
-(Other ports remain in VLAN 1 for the production home network.)
+Each access port uses a PVID matching its VLAN, so untagged traffic from the connected device is placed in the correct VLAN. All other ports remain in VLAN 1 for the production home network.
+
+rtr-pi is the only device with a link in both VLANs, so all traffic between home and lab must pass through it at Layer 3.

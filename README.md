@@ -198,6 +198,7 @@ DNS queries from lab clients are visible in the Pi-hole query log.
 Detailed documentation and configurations are available in the following directories:
 
 - `docs/` – Technical documentation and design explanations  
+- `docs/troubleshooting.md` – Problems encountered during the build and how they were solved  
 - `screenshots/` – Verification screenshots  
 
 ---
@@ -215,6 +216,8 @@ This project demonstrates practical knowledge of:
 ---
 
 ## Lessons Learned
+
+See the [Troubleshooting Log](docs/troubleshooting.md) for the problems behind these lessons.
 
 - DNS configuration affects critical services such as online banking 
 - DHCP-based DNS distribution must be carefully scoped per network
