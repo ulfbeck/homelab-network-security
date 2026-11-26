@@ -6,7 +6,7 @@
 This project documents the design and implementation of a secure homelab built in parallel with a production home network.  
 The goal is to enable safe experimentation with networking and security without impacting critical household services such as online banking and IoT devices.
 
-The project is created as a portfolio for upcoming LIA applications and entry-level roles within IT and IT security.
+The project is part of my portfolio as an IT security student.
 
 ---
 
@@ -25,7 +25,8 @@ A managed switch is used for Layer 2 separation, while routing, firewalling and 
 - Managed Switch (VLAN capable)
 - Raspberry Pi – Router (routing, NAT, firewall, DHCP)
 - Raspberry Pi – DNS (Pi-hole)
-- Suricata IDS
+- Suricata IDS (on the router)
+- Lenovo mini-PC with Proxmox VE, hosting an Ubuntu Server target VM and a Kali Linux attacker VM
 
 ---
 
@@ -80,11 +81,19 @@ Stateful firewall rules are implemented on the lab router to control traffic bet
 - Management access (SSH) to the router is restricted to the home network
 - Denied traffic is logged to provide visibility
 
+**Known limitation:** The FORWARD chain used the default policy ACCEPT. Only lab → home traffic was explicitly blocked; traffic from the home network to the lab network was not restricted. Segmentation was therefore enforced in one direction only. See [Firewall Policy](docs/firewall-policy.md) for details.
+
 ---
 
 ## Intrusion Detection
-A lightweight IDS using Suricata is deployed on the router to monitor lab traffic.  
-Suspicious activity such as scanning behavior is detected and logged, providing insight into potential misconfigurations or security issues.
+
+![IDS & Attack Simulation](screenshots/16-homelab-architecture-dark.png)
+
+A lightweight IDS using Suricata is deployed on the router to monitor routed lab traffic, with Kali Linux used to simulate attacker behavior.
+
+Testing showed that a port scan generated few IDS alerts but was clearly visible in Suricata flow data. Traffic between hosts in the same VLAN does not pass the router and is therefore not inspected.
+
+Full technical documentation: [IDS & Attack Simulation Lab](docs/ids-suricata.md)
 
 ---
 
@@ -169,7 +178,7 @@ DNS queries from lab clients are handled by Pi-hole:
 
 This confirms DNS isolation from the home network.
 
-Overall, testing confirms that the lab network is fully isolated from the home network while maintaining controlled internet access, DNS visibility, and security monitoring.
+Overall, testing confirms that traffic from the lab network to the home network is blocked, while the lab keeps controlled internet access, DNS visibility and security monitoring.
 
 **Verification: Pi-hole dashboard**
 
@@ -189,7 +198,6 @@ DNS queries from lab clients are visible in the Pi-hole query log.
 Detailed documentation and configurations are available in the following directories:
 
 - `docs/` – Technical documentation and design explanations  
-- `configs/` – Example configuration files  
 - `screenshots/` – Verification screenshots  
 
 ---
@@ -213,24 +221,13 @@ This project demonstrates practical knowledge of:
 - Firewall rule order is critical and evaluated top-down
 - Logging is essential to verify and troubleshoot security policies
 - Proper segmentation reduces blast radius during experimentation
+- The firewall's default policy matters as much as the explicit rules: with policy ACCEPT, anything not explicitly blocked is allowed
+- IDS visibility depends on sensor placement: east-west traffic inside a VLAN bypasses the router
 
 ---
 
 ## Future Improvements
+- Default-deny firewall policy
 - Centralized log collection
 - Expanded IDS rule tuning
 - Additional monitoring and alerting
-
-## IDS & Attack Simulation
-
-![IDS & Attack Simulation](screenshots/16-homelab-architecture-dark.png)
-
-This lab was extended with:
-
-- Suricata IDS for network monitoring
-- Kali Linux as attacker machine
-- Traffic analysis using flows and alerts
-
-Full technical documentation:
-
-[View IDS & Attack Simulation Lab](docs/ids-suricata.md)

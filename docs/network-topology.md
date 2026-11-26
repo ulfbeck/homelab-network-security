@@ -17,6 +17,7 @@ Two zones are separated using VLANs:
 
 ## Physical Topology (High-Level)
 
+```text
                  Internet
                      |
              [ TP-Link Router / Deco ]
@@ -39,6 +40,7 @@ Two zones are separated using VLANs:
           |                     |
      [ dns-pi ]           [ Lab Client ]
    192.168.10.2         DHCP + DNS
+```
 
 
 ---

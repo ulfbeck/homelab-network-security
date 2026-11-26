@@ -16,14 +16,14 @@ The goal is to understand how network traffic looks during normal behavior vs at
 
 ## Architecture
 
-### Physical host
+### Physical hosts
+- rtr-pi – Raspberry Pi (router, firewall + Suricata IDS)
+- dns-pi – Raspberry Pi (Pi-hole DNS)
 - Lenovo mini-PC → Proxmox VE (hypervisor)
 
-### Virtual machines
+### Virtual machines (on Proxmox)
 ![Proxmox VMs](../screenshots/13-proxmox-kali-ubuntu-vms.png)
 
-- rtr-pi (Router + Suricata IDS)
-- dns-pi (Pi-hole DNS)
 - Ubuntu Server (target system)
 - Kali Linux (attacker)
 
@@ -51,18 +51,22 @@ Suricata is running on rtr-pi and analyzing routed traffic.
 
 Logs are written to:
 
+```text
 /var/log/suricata/eve.json
+```
 
-Traffic is analyzed using:
+Traffic is analyzed using the following event types:
 
-- flow (network connections)
-- http (application data)
-- alert (IDS triggers)
-- fileinfo (payload visibility)
+- `flow` (network connections)
+- `http` (application-layer metadata)
+- `alert` (IDS triggers)
+- `fileinfo` (metadata about transferred files, such as name, size and hash)
 
 Example command:
 
+```bash
 jq -r 'select(.event_type=="alert")' /var/log/suricata/eve.json
+```
 
 ---
 
@@ -70,8 +74,7 @@ jq -r 'select(.event_type=="alert")' /var/log/suricata/eve.json
 
 Kali Linux is used to simulate attacker behavior inside the lab network.
 
-IP address:
-192.168.10.183
+IP address: `192.168.10.183`
 
 ---
 
@@ -211,15 +214,6 @@ Root accounts are common targets for brute force attacks. Disabling direct root 
 
 ---
 
-## Next Steps
-
-- Improve detection (trigger more IDS rules)
-- Analyze flows in more detail (ports, states)
-- Add Windows + Active Directory (IAM lab)
-- Create detection use cases (SOC-style analysis)
-
----
-
 ## Detection Use Case – Port Scan
 
 **Name:**
@@ -269,3 +263,12 @@ Detects potential reconnaissance activity where a host scans multiple ports on a
 - Check whether the activity matches an intentional scan
 - Compare flow data with DNS logs and IDS alerts
 - Document whether the activity was expected, suspicious, or malicious
+
+---
+
+## Next Steps
+
+- Improve detection (trigger more IDS rules)
+- Analyze flows in more detail (ports, states)
+- Add Windows + Active Directory (IAM lab)
+- Create detection use cases (SOC-style analysis)
