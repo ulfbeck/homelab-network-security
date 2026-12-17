@@ -1,0 +1,15 @@
+# Operating system and editor files
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+*.tmp
+
+# Raw evidence and secrets must never be committed
+_screenshots-raw/
+*.webp
+.env
+*.pem
+*.key
+id_rsa*
+id_ed25519*
