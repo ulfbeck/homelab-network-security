@@ -102,7 +102,7 @@ The table maps lab work to selected [CIS Controls v8.1](https://www.cisecurity.o
 | 6. Access Control Management | SSH keys and jump host for administration | Partly supported; password authentication still enabled |
 | 7. Continuous Vulnerability Management | Pending updates and CPU vulnerability status recorded; findings register and remediation plan | Partly supported; no remediation completed |
 | 8. Audit Log Management | Local firewall logs and counters on rtr-pi | Partly supported; no central collection or retention |
-| 11. Data Recovery | Backup and restore not yet in place (SEC-04) | Planned / Gap identified |
+| 11. Data Recovery | Local backups and an isolated restore test added in [homelab-backup-disaster-recovery](https://github.com/ulfbeck/homelab-backup-disaster-recovery); no isolated offline copy (SEC-04) | Partly supported |
 | 12. Network Infrastructure Management | VLAN segmentation, router-controlled traffic between HOME and LAB | Supported for tested flows |
 | 13. Network Monitoring and Defense | Firewall telemetry and DNS filtering; DNS bypass found (SEC-12) | Partly supported |
 
@@ -119,7 +119,7 @@ The lab is a learning environment, so no business benefit has been measured. In 
 | DNS filtering and egress control | Reduce access to known bad domains; the bypass test shows why egress rules are also needed |
 | Key-based administration | Reduces reliance on passwords for admin access |
 | Inventory and patch status | Shows what needs updating and helps prioritize risk |
-| Backup and recovery | Reduces downtime and data loss after a failure; not yet in place in this lab |
+| Backup and recovery | Reduces downtime and data loss after a failure; local backups in place since December 2026, no offsite copy |
 
 ## Limitations and remaining risks
 
@@ -142,7 +142,7 @@ I am still developing my practical skills, particularly in VLAN configuration, N
 
 ## Project status and future work
 
-The current focus is documenting the baseline and reviewing the evidence before publication. The next practical project is backup and disaster recovery, including a real restore test. Prioritized hardening will follow the remediation plan.
+The current focus is documenting the baseline and reviewing the evidence before publication. The backup and disaster recovery project has since been completed within a limited scope ([homelab-backup-disaster-recovery](https://github.com/ulfbeck/homelab-backup-disaster-recovery)), and SEC-04 is partially remediated. Prioritized hardening will follow the remediation plan.
 
 Future lab projects include Windows Server and Active Directory, automation with Ansible, and centralized security monitoring with Wazuh. These are planned capabilities, not completed implementations in this lab.
 

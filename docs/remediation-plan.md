@@ -2,7 +2,7 @@
 
 **Project:** homelab-network-security  
 **Planning date:** 2026-12-15  
-**Status:** Proposed; no remediation completed
+**Status:** Proposed; phases 1A and 1B executed within limited scope (see execution table), all other tasks planned
 
 ## Scope and ownership
 
@@ -26,12 +26,12 @@ The [Security Findings Register](security-findings.md) is the authoritative sour
 
 ## Change control and execution
 
-All tasks are planned, not started. Before each change: confirm current evidence, review dependencies and advisories, agree an owner and target date, identify rollback/recovery options, and record expected results. Apply one bounded change at a time. Stop if management access, network isolation or required services fail; recover using the approved procedure before continuing. Urgent verified exposure may justify reprioritization rather than waiting for the entire plan.
+Phases 1A and 1B were executed in December 2026; all other tasks are planned, not started. Before each change: confirm current evidence, review dependencies and advisories, agree an owner and target date, identify rollback/recovery options, and record expected results. Apply one bounded change at a time. Stop if management access, network isolation or required services fail; recover using the approved procedure before continuing. Urgent verified exposure may justify reprioritization rather than waiting for the entire plan.
 
 | Task | Owner | Target / actual date | Change reference | Validation evidence | Execution status |
 |---|---|---|---|---|---|
-| 1A | Lab operator (proposed) | TBD / — | — | — | Planned |
-| 1B | Lab operator (proposed) | TBD / — | — | — | Planned |
+| 1A | Lab operator | — / 2026-12-18–21 | [homelab-backup-disaster-recovery](https://github.com/ulfbeck/homelab-backup-disaster-recovery) | Disk identified read-only before formatting; RPO/RTO targets and retention defined | Completed |
+| 1B | Lab operator | — / 2026-12-18–21 | [homelab-backup-disaster-recovery](https://github.com/ulfbeck/homelab-backup-disaster-recovery) | 3/3 VMs backed up; 1/3 restored in isolation; host and Pi configuration sample-tested; recovery time and point not measured end to end; no offline/offsite copy | Partially completed |
 | 2A–5C | Lab operator (proposed) | TBD / — | — | — | Planned; expand into individual rows before execution |
 
 After validation, update the corresponding finding in the register with closure evidence and assessed residual risk. A successful test VM restore alone does not establish full disaster recovery or 3-2-1 compliance. Conventional DNS restrictions do not eliminate encrypted DNS, direct-IP access or same-segment bypass. AI guest-level assessment remains deferred and must be completed before relying on its security posture.

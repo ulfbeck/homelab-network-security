@@ -94,7 +94,7 @@ See [System baseline](system-baseline.md) for the inventory and dated resource a
 | SYS-03 | Check kernel GDS status and microcode | CPU mitigation status established and exposure addressed | Kernel reported Vulnerable; microcode revision recorded | Fail (reported mitigation status) | Inventory | 20, 21; cause unresolved; SEC-02 |
 | SYS-04 | Check Pi-hole version status | Update needs identified | Component updates recorded | Pass (inventory only) | Inventory | 07a; SEC-11 remains open |
 | SYS-05 | Review VM guest agent operation | Agent responds when required | Enabled in configuration; Kali agent worked in earlier tests, current coverage not established | Partial | Configuration; Historical record | 03 and historical notes; OPS-03 |
-| REC-01 | Restore a backup to an isolated environment | Data and required services recovered from separate storage | No verified full restore | Not tested | None | SEC-04; planned Backup & Disaster Recovery project |
+| REC-01 | Restore a backup to an isolated environment | Data and required services recovered from separate storage | No verified full restore | Not tested | None | SEC-04. Result reflects this baseline. A later isolated restore test (December 2026) is documented in [homelab-backup-disaster-recovery](https://github.com/ulfbeck/homelab-backup-disaster-recovery) |
 | MON-01 | Verify central security log collection and detection | Relevant events reach a central platform and are actionable | Local firewall telemetry recorded; no verified central collection or detection | Not tested | None | See firewall telemetry and future SOC work |
 
 ## 7. Evidence index
